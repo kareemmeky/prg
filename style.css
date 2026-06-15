@@ -1,0 +1,224 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+        font-family: 'Amiri', 'Traditional Arabic', 'Times New Roman', serif;
+
+}
+
+body {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  
+    overflow: hidden; 
+}
+
+.background_video {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: -1; 
+    object-fit: cover; 
+}
+
+.content_container {
+    width: 360px;
+    min-height: 350px;
+    background-color: initial; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 30px 25px;
+    border-radius: 30px;
+    box-shadow: 0px 8px 30px rgba(0, 0, 0, 0.7);
+    z-index: 1; 
+    transition: all 0.5s ease-in-out; 
+}
+
+.mirror_effect {
+    background-color: rgba(255, 255, 255, 0.08) !important; 
+    backdrop-filter: blur(15px) saturate(120%); 
+    -webkit-backdrop-filter: blur(15px) saturate(120%);
+    border: 1px solid rgba(255, 255, 255, 0.2); 
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.section_wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.hide {
+    display: none !important;
+}
+
+
+.profile_img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ff4757; 
+    box-shadow: 0 0 15px rgba(255, 71, 87, 0.5);
+    margin-bottom: 15px;
+}
+
+.ready_text {
+    color: #fff;
+    font-size: 24px;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.promise_text {
+    color: #e0e0e0;
+    font-size: 14px;
+    text-align: center;
+    line-height: 1.5;
+    margin-bottom: 25px;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+
+.password_form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.input_group {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 5px 15px;
+    transition: 0.3s;
+}
+
+.input_group:focus-within {
+    border-color: #ff4757;
+    box-shadow: 0 0 10px rgba(255, 71, 87, 0.3);
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.input_label {
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    margin-left: 15px; 
+    white-space: nowrap;
+}
+
+.password_input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-size: 16px;
+    padding: 10px 0;
+    font-weight: bolder;
+       letter-spacing: 10.2px;
+    font-size: 30px;
+}
+
+.password_input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+    text-align: right;
+ 
+
+}
+
+.speed_up_box {
+    width: 100%;
+    text-align: center;
+    margin-top: 15px;
+    transition: all 0.4s ease-in-out;
+    max-height: 40px;
+    opacity: 1;
+}
+
+.hide_text {
+    max-height: 0;
+    opacity: 0;
+    margin-top: 0;
+    overflow: hidden;
+}
+
+.speed_up_text {
+    color: #ff4757;
+    font-size: 16px;
+    font-weight: bold;
+    animation: pulse 1s infinite alternate; 
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.08); }
+}
+
+
+.submit_btn {
+    padding: 10px 0px;
+    width: 100%;
+    padding: 12px;
+    background-color: #5329520c; 
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgb(111, 109, 109);
+}
+
+.submit_btn:hover {
+     
+    transform: translateY(-2px);
+}
+
+/** ================= استايلات صفحة التحميل  ================= */
+.spinner_zone { position: relative; width: 100px; height: 100px; display: flex; justify-content: center; align-items: center; }
+.loading_spinner { position: absolute; height: 100px; width: 100px; border: 5px solid rgba(255, 255, 255, 0.1); border-top: 5px solid #8a2be2; border-bottom: 5px solid #8a2be2; border-radius: 50%; animation: spin 1.5s linear infinite; }
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+.heart_icon { position: absolute; width: 20px; height: 20px; background-color: #ff4757; transform: rotate(-45deg); z-index: 2; }
+.heart_icon::before, .heart_icon::after { content: ""; position: absolute; width: 20px; height: 20px; background-color: #ff4757; border-radius: 50%; }
+.heart_icon::before { top: -10px; left: 0; } .heart_icon::after { left: 10px; top: 0; }
+.loading_text { margin: 25px 0 15px 0; color: #fff; text-align: center; }
+.loading_dots { display: flex; justify-content: center; align-items: center; gap: 15px; height: 40px; }
+.loading_dots div { width: 10px; height: 10px; border-radius: 50%; animation: bounce 0.6s infinite alternate; }
+.dot1 { background-color: #8c01e9; animation-delay: 0s !important; }
+.dot2 { background-color: #d6de61; animation-delay: 0.2s !important; }
+.dot3 { background-color: #ff03c4; animation-delay: 0.4s !important; }
+@keyframes bounce { 0% { transform: translateY(0); } 100% { transform: translateY(-20px); } }
+
+ 
+/* !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!111 */
+
+.bg-video {
+    position: fixed; 
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); 
+    width: 100vw; 
+    height: 100vh; 
+    object-fit: cover; 
+    object-position: center center; 
+    z-index: -1; 
+    filter: brightness(0.5) contrast(1.1) blur(0.5px);
+    background: #000; 
+}
